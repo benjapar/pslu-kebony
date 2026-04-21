@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.FieldListEmpty">
+        <div class="px-3 py-4 text-center text-muted" style="background-color: #f8f9fa; min-height: 150px; display: flex; flex-direction: column; justify-content: center;">
+            <i class="fa fa-search" style="font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.3;"/>
+            <p style="margin: 0; font-size: 0.95rem;">No fields matching your search</p>
+        </div>
+    </t>
+</templates>

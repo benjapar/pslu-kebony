@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mail_template_approval_notification" model="mail.template">
+        <field name="name">Approval Request Notification</field>
+        <field name="model_id" ref="bu_approval.model_approval_request"/>
+        <field name="subject">Approval Request: {{ object.description }}</field>
+        <field name="email_to" eval="False"/>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="description">Sent to the approver when a new approval request is created</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Hi <t t-out="object.user_id.name">Approver</t>,</p>
+    <p>A new approval request has been submitted and requires your attention:</p>
+    <div style="background-color: #f8f9fa; border-left: 4px solid #017e84; padding: 12px 16px; margin: 16px 0;">
+        <strong><t t-out="object.description">Request description</t></strong>
+    </div>
+    <t t-set="doc_url" t-value="object.get_base_url() + '/web#model=' + object.model_name + '&amp;id=' + str(object.record_id) + '&amp;view_type=form'"/>
+    <p>
+        <a t-att-href="doc_url"
+           style="background-color: #017e84; color: #ffffff; padding: 8px 16px; border-radius: 5px; text-decoration: none; display: inline-block;">
+            View Document
+        </a>
+    </p>
+    <p style="color: #888; font-size: 12px;">
+        Requested on: <t t-out="object.request_date">date</t>
+    </p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_approval_reminder" model="mail.template">
+        <field name="name">Approval Request Reminder</field>
+        <field name="model_id" ref="bu_approval.model_approval_request"/>
+        <field name="subject">Reminder: Pending Approval — {{ object.description }}</field>
+        <field name="email_to" eval="False"/>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        <field name="description">Sent to the approver as a reminder when a request has been pending for too long</field>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Hi <t t-out="object.user_id.name">Approver</t>,</p>
+    <p>This is a reminder that the following approval request is still awaiting your action:</p>
+    <div style="background-color: #fff8e1; border-left: 4px solid #ffc107; padding: 12px 16px; margin: 16px 0;">
+        <strong><t t-out="object.description">Request description</t></strong>
+    </div>
+    <p>
+        This request has been pending for
+        <strong><t t-out="object.days_since_request">N</t> day(s)</strong>.
+    </p>
+    <t t-set="doc_url" t-value="object.get_base_url() + '/web#model=' + object.model_name + '&amp;id=' + str(object.record_id) + '&amp;view_type=form'"/>
+    <p>
+        <a t-att-href="doc_url"
+           style="background-color: #ffc107; color: #000000; padding: 8px 16px; border-radius: 5px; text-decoration: none; display: inline-block;">
+            View Document
+        </a>
+    </p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

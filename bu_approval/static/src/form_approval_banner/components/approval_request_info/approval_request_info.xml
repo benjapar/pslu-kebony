@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.ApprovalRequestInfo">
+        <div class="d-flex align-items-center gap-2">
+            <!-- Rule name -->
+            <span class="fw-semibold" t-esc="props.request.approval_rule_id[1]"/>
+
+            <!-- Approver -->
+            <span class="text-muted">
+                <i class="fa fa-user-o me-1"/>
+                <t t-esc="props.request.user_id[1]"/>
+            </span>
+
+            <!-- Amount (optional) -->
+            <t t-if="props.request.amount_display">
+                <span class="vr"/>
+                <span class="text-muted small" t-esc="props.request.amount_display"/>
+                <span t-if="props.request.min_amount_display" class="text-muted small fst-italic">
+                    (<t t-esc="props.request.min_amount_display"/>)
+                </span>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.RejectDialog">
+        <Dialog title="'Rejection Reason'" size="'sm'">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">
+                    Please provide a reason for rejection:
+                </label>
+                <textarea class="form-control" t-model="state.reason"
+                          rows="3" placeholder="Enter rejection reason..."/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary" t-on-click="cancel">Cancel</button>
+                <button class="btn btn-danger ms-2" t-on-click="confirm"
+                        t-att-disabled="!state.reason.trim()">
+                    Confirm Rejection
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

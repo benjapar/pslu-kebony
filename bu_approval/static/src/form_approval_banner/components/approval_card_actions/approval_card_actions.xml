@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.ApprovalCardActions">
+        <div class="d-flex align-items-center gap-2">
+            <!-- Approve / Reject buttons (for approvers only) -->
+            <t t-if="canApprove">
+                <span class="vr"/>
+                <button class="btn btn-outline-success btn-sm" t-on-click="() => props.onApprove(props.request.id)">
+                    <i class="fa fa-check me-1"/>Approve
+                </button>
+                <button class="btn btn-outline-danger btn-sm" t-on-click="() => props.onReject(props.request.id)">
+                    <i class="fa fa-times me-1"/>Reject
+                </button>
+            </t>
+
+            <!-- Rejection reason + Request Again (for rejected requests) -->
+            <t t-if="isRejected">
+                <t t-if="hasRejectionReason">
+                    <span class="vr"/>
+                    <i class="fa fa-comment-o text-muted"/>
+                    <span class="text-muted fst-italic small" t-esc="props.request.rejection_reason"/>
+                </t>
+                <span class="vr"/>
+                <button class="btn btn-outline-secondary btn-sm" t-on-click="() => props.onRequestAgain(props.request.id)">
+                    <i class="fa fa-refresh me-1"/>Request Again
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

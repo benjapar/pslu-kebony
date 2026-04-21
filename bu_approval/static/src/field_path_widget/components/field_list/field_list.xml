@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.FieldList">
+        <t t-if="props.fields.length" t-foreach="props.fields" t-as="field" t-key="field[0]">
+            <FieldListItem field="field"
+                          canSelect.bind="props.canSelect"
+                          onSelect.bind="props.onSelect"
+                          onNavigate.bind="props.onNavigate"/>
+        </t>
+        <t t-if="!props.fields.length">
+            <FieldListEmpty/>
+        </t>
+    </t>
+</templates>

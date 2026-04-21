@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.ApprovalRequestCard">
+        <div class="d-flex align-items-center gap-2 rounded border bg-white px-3 py-1 shadow-sm"
+             style="font-size: 0.85rem;">
+
+            <!-- Status indicator -->
+            <ApprovalStatusBadge state="props.request.state"/>
+
+            <!-- Request info (rule, approver, amount) -->
+            <ApprovalRequestInfo request="props.request"/>
+
+            <!-- Actions (approve/reject or request again) -->
+            <ApprovalCardActions request="props.request"
+                                 onApprove.bind="props.onApprove"
+                                 onReject.bind="props.onReject"
+                                 onRequestAgain.bind="props.onRequestAgain"/>
+        </div>
+    </t>
+</templates>

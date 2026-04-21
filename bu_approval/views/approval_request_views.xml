@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_approval_request_search" model="ir.ui.view">
+        <field name="name">approval.request.search</field>
+        <field name="model">approval.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="description"/>
+                <field name="user_id"/>
+                <field name="approval_rule_id"/>
+                <filter name="my_pending" string="My Pending"
+                        domain="[('state', '=', 'pending'), ('user_id', '=', uid)]"/>
+                <filter name="all_pending" string="All Pending"
+                        domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected"
+                        domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <group>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_rule" string="Rule" context="{'group_by': 'approval_rule_id'}"/>
+                    <filter name="group_approver" string="Approver" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_approval_request_form" model="ir.ui.view">
+        <field name="name">approval.request.form</field>
+        <field name="model">approval.request</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve"
+                            class="oe_highlight"
+                            invisible="state != 'pending' or not can_approve"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state != 'pending' or not can_approve"/>
+                    <button name="action_reset_to_pending" type="object" string="Request Again"
+                            invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="description" readonly="True"/></h1>
+                    </div>
+                    <group>
+                        <group string="Request">
+                            <field name="record_id" readonly="True"/>
+                            <field name="model_name" readonly="True" invisible="1"/>
+                            <field name="approval_rule_id" readonly="True"/>
+                            <field name="business_unit_id" readonly="True"/>
+                            <field name="user_id" readonly="True"/>
+                        </group>
+                        <group string="Timeline">
+                            <field name="request_date" readonly="True"/>
+                            <field name="response_date" readonly="True"
+                                   invisible="not response_date"/>
+                            <field name="days_since_request" readonly="True"
+                                   invisible="state != 'pending'"/>
+                            <field name="amount" readonly="True"
+                                   invisible="not amount"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Rejection Reason">
+                        <field name="rejection_reason"
+                            placeholder="Enter a reason for rejection..."
+                            readonly="state != 'pending' or not can_approve"/>
+                    </group>
+                    <field name="can_approve" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_approval_request_list" model="ir.ui.view">
+        <field name="name">approval.request.list</field>
+        <field name="model">approval.request</field>
+        <field name="arch" type="xml">
+            <list create="0"
+                  decoration-danger="state == 'rejected'"
+                  decoration-success="state == 'approved'"
+                  decoration-warning="state == 'pending' and can_approve"
+                  decoration-muted="state == 'pending' and not can_approve">
+                <field name="description"/>
+                <field name="approval_rule_id"/>
+                <field name="business_unit_id" optional="show"/>
+                <field name="user_id"/>
+                <field name="amount" optional="show"/>
+                <field name="request_date"/>
+                <field name="days_since_request" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-danger="state == 'rejected'"
+                       decoration-success="state == 'approved'"
+                       decoration-warning="state == 'pending'"/>
+                <field name="can_approve" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_approval_request" model="ir.actions.act_window">
+        <field name="name">Approval Requests</field>
+        <field name="res_model">approval.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_my_pending': 1}</field>
+    </record>
+
+    <menuitem id="menu_approval_root" name="Approvals" action="action_approval_request" web_icon="bu_approval,static/src/img/icon.png" sequence="100"/>
+
+    <menuitem id="menu_approval_request" name="Approval Requests"
+              action="action_approval_request" parent="menu_approval_root" sequence="10"
+              groups="bu_approval.group_approver"/>
+
+</odoo>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.ApprovalRuleNeeded">
+        <div class="d-flex align-items-center gap-2 rounded border bg-white px-3 py-1 shadow-sm"
+             style="font-size: 0.85rem; opacity: 0.65;">
+            <i class="fa fa-circle-o text-muted"/>
+            <span class="fw-semibold" t-esc="props.rule.name"/>
+            <span class="badge rounded-pill bg-secondary">Not requested</span>
+        </div>
+    </t>
+</templates>

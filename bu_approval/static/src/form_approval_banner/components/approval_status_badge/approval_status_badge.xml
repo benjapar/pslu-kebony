@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.ApprovalStatusBadge">
+        <span class="d-flex align-items-center gap-2">
+            <i t-att-class="config.icon"/>
+            <span t-att-class="config.badge" t-esc="config.label"/>
+        </span>
+    </t>
+</templates>

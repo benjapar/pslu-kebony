@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.FieldPathWidget">
+        <div class="o_field_char">
+            <div class="input-group">
+                <input type="text" class="o_input form-control" t-ref="fieldInput" placeholder="e.g., partner_id.business_unit_id"/>
+                <button class="btn btn-secondary" t-on-click="openFieldPicker" type="button" title="Browse fields">
+                    <i class="fa fa-search"/>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div t-if="nav.state.showPicker and nav.state.fields.length" class="modal-backdrop fade show" style="display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1040;" t-on-click="() => nav.close()"/>
+        <div t-if="nav.state.showPicker and nav.state.fields.length" class="modal fade show" style="display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1050; width: 650px; max-height: 85vh;">
+            <div class="modal-content d-flex flex-column" style="max-height: 85vh;">
+
+                <!-- Header -->
+                <div class="modal-header" style="border-bottom: 2px solid #f0f0f0;">
+                    <div class="flex-grow-1">
+                        <h5 class="modal-title mb-2">
+                            <strong>Select Field Path</strong>
+                        </h5>
+                        <FieldPathBreadcrumb path="nav.state.path" models="nav.state.models" onBack.bind="nav.goBack"/>
+                        <t t-if="expectedTypes.length">
+                            <div class="mt-2 pt-2" style="border-top: 1px solid #e9ecef;">
+                                <small class="text-muted d-block">
+                                    <strong>Allowed types:</strong>
+                                </small>
+                                <div class="mt-1">
+                                    <t t-foreach="expectedTypes" t-as="type" t-key="type">
+                                        <span class="badge bg-light text-dark me-1 mb-1" t-esc="type"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <button type="button" class="btn-close" t-on-click="() => nav.close()"/>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="px-3 pt-3 pb-2" style="border-bottom: 1px solid #e9ecef;">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background-color: white; border-right: none;">
+                            <i class="fa fa-search text-muted"/>
+                        </span>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search by field name or description..."
+                               t-att-value="nav.state.search"
+                               t-on-input="onSearch"
+                               autofocus="true"
+                               style="border-left: none;"/>
+                    </div>
+                    <small class="text-muted d-block mt-2 ms-1">
+                        Found <strong t-esc="nav.state.filteredFields.length"/> field(s)
+                    </small>
+                </div>
+
+                <!-- Fields List -->
+                <div class="flex-grow-1 overflow-y-auto">
+                    <FieldList fields="nav.state.filteredFields" onSelect.bind="selectField" onNavigate.bind="navigateToMany2one" canSelect.bind="canSelectField"/>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,91 @@
+// Field Path Widget - Odoo standard with UX improvements
+
+.o_field_char {
+    .input-group {
+        width: 100%;
+
+        .btn {
+            transition: all 0.15s ease;
+
+            &:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            &:active {
+                transform: translateY(0);
+                box-shadow: none;
+            }
+        }
+    }
+}
+
+// Field List Items
+.field-list-item {
+    transition: background-color 0.15s ease, padding-left 0.15s ease;
+    position: relative;
+
+    &.field-list-item-enabled {
+        cursor: pointer;
+
+        &:hover {
+            background-color: #f8f9fa;
+            padding-left: calc(0.75rem + 3px);
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                background-color: #0d6efd;
+            }
+        }
+
+        &:active {
+            background-color: #e7f0ff;
+        }
+    }
+
+    &.field-list-item-disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background-color: #fafafa;
+    }
+
+    .btn {
+        transition: all 0.15s ease;
+
+        &:hover {
+            transform: translateX(2px);
+        }
+    }
+}
+
+// Overflow handling
+.overflow-y-auto {
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #d9d9d9;
+        border-radius: 3px;
+
+        &:hover {
+            background: #999;
+        }
+    }
+}
+
+// Badge improvements
+.badge {
+    font-weight: 500;
+}

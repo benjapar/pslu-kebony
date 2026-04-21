@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bu_unit_user,bu_unit read (all),model_business_unit,base.group_user,1,0,0,0
+access_bu_unit_manager,bu_unit CRUD (manager),model_business_unit,bu_approval.group_approval_manager,1,1,1,1
+access_rule_user,approval_rule read (all),model_approval_rule,base.group_user,1,0,0,0
+access_rule_manager,approval_rule CRUD (manager),model_approval_rule,bu_approval.group_approval_manager,1,1,1,1
+access_request_user,approval_request read (all),model_approval_request,base.group_user,1,0,0,0
+access_request_approver,approval_request write (approver),model_approval_request,bu_approval.group_approver,1,1,0,0
+access_request_manager,approval_request CRUD (manager),model_approval_request,bu_approval.group_approval_manager,1,1,1,1

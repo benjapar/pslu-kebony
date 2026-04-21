@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="bu_approval.FieldListItem">
+        <div class="field-list-item d-flex justify-content-between align-items-start px-3 py-3 border-bottom"
+             t-att-class="{'field-list-item-disabled': !props.canSelect(props.field[1]), 'field-list-item-enabled': props.canSelect(props.field[1])}"
+             t-on-click="() => props.canSelect(props.field[1]) &amp;&amp; props.onSelect(props.field[0], props.field[1])">
+
+            <div class="flex-grow-1" style="min-width: 0;">
+                <div class="fw-bold text-dark" style="font-size: 0.95rem; margin-bottom: 0.25rem;">
+                    <t t-esc="props.field[0]"/>
+                </div>
+                <div class="small text-muted" style="margin-bottom: 0.5rem;">
+                    <t t-esc="props.field[1].label"/>
+                </div>
+                <span class="badge"
+                      t-att-class="{'bg-info text-white': isMany2one(props.field), 'bg-light text-dark': !isMany2one(props.field)}"
+                      style="font-size: 0.75rem;"
+                      t-esc="props.field[1].type"/>
+            </div>
+
+            <t t-if="isMany2one(props.field)">
+                <button class="btn btn-sm btn-outline-primary ms-3"
+                        t-on-click.stop="() => props.onNavigate(props.field[0], props.field[1].relation)"
+                        title="Navigate into this relation"
+                        style="flex-shrink: 0;">
+                    <i class="fa fa-arrow-right"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

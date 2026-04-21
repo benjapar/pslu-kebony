@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//Layout/t[@t-component='props.Renderer']" position="before">
+            <ApprovalBanner
+                resModel="props.resModel"
+                recordId="model.root.resId"
+                version="this._approvalShared._v"
+                sharedState="this._approvalShared"
+                recordData="model.root.data"
+                fieldsFingerprint="this._computeFieldsFingerprint()"
+            />
+        </xpath>
+    </t>
+</templates>
